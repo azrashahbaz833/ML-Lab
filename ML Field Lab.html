@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ML Field Lab</title>
+<meta name="claude:search" content="An interactive machine learning lab with course modules, canvas simulations of regression, k-nearest neighbours, k-means and classification thresholds, and a short quiz in each module. It looks like a graph-paper workbench.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#eef3f8;--card:#fff;--ink:#14213d;--grid:#d5e0ec;--a:#2547d0;--b:#d6336c;--c:#0b8a6f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a30;--card:#18243f;--ink:#e8eefb;--grid:#2c3b5e;--a:#8aa2ff;--b:#ff7aa8;--c:#4fd1b0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a30;--card:#18243f;--ink:#e8eefb;--grid:#2c3b5e;--a:#8aa2ff;--b:#ff7aa8;--c:#4fd1b0}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;color:var(--ink);font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px 48px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 8px}
+h1{font-size:2.4rem;font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;text-align:left}
+button[aria-current=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b)}
+section{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:16px;margin-bottom:16px}
+canvas{width:100%;aspect-ratio:3/2;border:1px solid var(--grid);border-radius:6px;touch-action:manipulation}
+input[type=range]{width:100%}
+progress{width:100%;accent-color:var(--c)}
+.f{font-weight:700;color:var(--a);overflow-x:auto}
+#quiz button{display:block;width:100%;margin:6px 0}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:11;background:var(--card);border-bottom:2px solid var(--ink);display:flex;justify-content:center;gap:8px;padding:8px}
+header a{color:var(--ink);font-weight:700;text-decoration:none;padding:4px 12px;border-radius:6px}
+header a[aria-current=page]{background:var(--ink);color:var(--bg)}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--card);z-index:12}
+:root:root:root{color-scheme:dark;--bg:#08131f;--card:#111f31;--ink:#eef4fb;--grid:#2c4058;--a:#57e6cb;--b:#f48fb1;--c:#f6c87a}
+body{background:var(--bg)}
+header{justify-content:flex-start;align-items:center;overflow-x:auto;white-space:nowrap;border-width:0 0 1px;border-color:var(--grid)}
+header b{color:var(--a);font-size:1.2rem}
+header a[aria-current=page]{background:var(--a);color:var(--bg)}
+section,.card{border:1px solid var(--grid);border-radius:20px}
+button{border:1px solid var(--grid)}
+.card{display:block;background:var(--card);color:var(--ink);text-decoration:none;padding:20px;margin:16px 0}
+.card:focus-visible,.card:hover{border-color:var(--a)}
+.card b{display:block;color:var(--a);font-size:2rem}
+.card strong{display:block}
+.card span,#chips a{display:inline-block;border:1px solid var(--grid);border-radius:99px;padding:2px 12px;margin:4px 4px 0 0;font-size:.85rem}
+#chips a{color:var(--ink);text-decoration:none;font-size:1rem;padding:8px 14px}
+pre{overflow-x:auto;background:var(--bg);padding:12px;border-radius:8px}
+#nav{display:none}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top,#12304a,var(--bg) 480px) var(--bg)}
+h1{font-size:2rem;letter-spacing:-.02em;margin-top:8px}
+h2{font-size:1.3rem}
+section{padding:20px;box-shadow:0 8px 24px #0005}
+.hero{text-align:center;padding:24px 0}
+.hero small{color:var(--a);letter-spacing:.14em;font-weight:700}
+.hero h1{font-size:clamp(2.4rem,11vw,3.6rem)}
+.cta{display:inline-block;background:var(--a);color:var(--bg);font-weight:700;text-decoration:none;padding:12px 24px;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.stats div{background:var(--card);border:1px solid var(--grid);border-radius:16px;padding:12px 4px;font-size:.85rem}
+.stats b{display:block;color:var(--a);font-size:1.8rem}
+.by{border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:12px}
+.card{transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px)}
+#chips a:hover{border-color:var(--a)}
+button:hover{border-color:var(--a)}
+footer{text-align:center;border-top:1px solid var(--grid);padding-top:20px;margin-top:32px;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><header><b>ML Field Lab</b><a href="#home">Home</a><a href="#math">ML &amp; Math</a><a href="#data">Data lab</a><a href="#sup">Supervised</a><a href="#unsup">Unsupervised</a><a href="#about">About</a></header><main>
+<div id="home">
+<div class="hero"><small>MATH 461 · FUNDAMENTALS OF MACHINE LEARNING</small>
+<h1>ML Field Lab</h1>
+<p>Change a setting, watch the model react, check the result on unseen data, then test yourself.</p>
+<a class="cta" href="#math">Start learning →</a>
+<div class="stats"><div><b>19</b>modules</div><div><b>6</b>interactive labs</div><div><b>6</b>quizzes</div></div>
+<p class="by">Created by <strong>AzraShahbaz</strong><br>Roll No: Bs M 23 2263</p></div>
+<h2>All 19 modules</h2><div id="chips"></div>
+</div>
+<div id="about">
+<h1>About this lab</h1>
+<section><h2>Method</h2><p>All data is synthetic and generated in your browser. The algorithms are written in plain JavaScript without ML libraries. The forecast model is trained by gradient descent on months 1–18 and tested on months 19–24.</p><h2>Limitations</h2><p>Results change with each new dataset and do not describe real businesses or students.</p><h2>AI assistance</h2><p>Built with help from an AI tool. Verify and customise it before presenting.</p></section>
+</div>
+<div id="list"></div>
+<div id="math"><section><h2>Bayes’ theorem calculator</h2><p class="f">P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|¬D)P(¬D)]</p><label>Prevalence <input type="range" id="bp" min=".01" max=".99" step=".01" value=".01"></label><label>Sensitivity <input type="range" id="bs" min="0" max="1" step=".01" value=".95"></label><label>False-positive rate <input type="range" id="bf" min=".01" max="1" step=".01" value=".05"></label><p id="bo" aria-live="polite"></p></section></div>
+<div id="doss"></div>
+<div id="labs">
+<h2>Interactive lab</h2>
+<progress id="bar" max="4" value="0" aria-label="Course progress"></progress>
+<div id="count"></div>
+<nav id="nav"></nav>
+<section><h2 id="title"></h2><p id="idea"></p><p class="f" id="formula"></p></section>
+<section><canvas id="cv" width="600" height="400" aria-label="Simulation"></canvas>
+<label id="lab" for="r"></label><input type="range" id="r">
+<div id="out" aria-live="polite"></div>
+<button id="play">Animate</button> <button id="new">New data</button></section>
+<section id="quiz"></section>
+</div>
+<footer>Created by <strong>AzraShahbaz</strong> · Roll No: Bs M 23 2263</footer></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+const M=[
+{n:'Linear regression',i:'Fit a straight line to points. Move the slope and try to make the error as small as you can.',f:'MSE = (1/n) Σ (y − ŷ)²',l:'Slope',r:[-1,2,.05,0],q:'What does a lower MSE mean?',o:['Predictions are closer to the data','The line is steeper','There is more data'],a:0},
+{n:'K-nearest neighbours',i:'Tap the plot to place a new point. Its class is decided by a vote of its k closest neighbours.',f:'class = majority vote of k nearest points',l:'k',r:[1,15,2,3],q:'A very small k usually causes what?',o:['Underfitting','Sensitivity to noise','No predictions'],a:1},
+{n:'K-means clustering',i:'The algorithm has no labels. Each step assigns points to the nearest centre, then moves the centres.',f:'minimise Σ ‖x − μ‖²',l:'Steps',r:[0,8,1,0],q:'K-means is which kind of learning?',o:['Supervised','Reinforcement','Unsupervised'],a:2},
+{n:'Decision threshold',i:'A classifier gives each case a score. Move the threshold and see precision and recall trade off.',f:'precision = TP/(TP+FP), recall = TP/(TP+FN)',l:'Threshold',r:[0,1,.02,.5],q:'Raising the threshold usually does what to recall?',o:['Lowers it','Raises it','Nothing'],a:0},
+{n:'Data preprocessing',i:'Study hours with outliers and missing values. Missing values are filled with the median (green). Points beyond the z-score limit are removed (pink).',f:'z = (x − μ) / σ',l:'z-score limit',r:[1,4,.1,3],q:'Why is the median used to fill gaps?',o:['It is always zero','Outliers affect it less than the mean','It removes noise'],a:1},
+{n:'Sales forecast',i:'A trend model learns from 18 months (blue) and is tested on 6 unseen months (pink). More epochs means more training.',f:'ŷ = wz + b;  w ← w − η ∂MSE/∂w;  b ← b − η ∂MSE/∂b;  η = 0.1',l:'Epochs',r:[0,60,1,5],q:'Why keep months 19–24 out of training?',o:['To train faster','To draw a longer line','To measure performance on unseen data'],a:2}];
+let cur=0,pts=[],probe=[300,200],done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('done'))||[])}catch(e){}
+const R=(a,b)=>a+Math.random()*(b-a),col=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+function data(){
+ pts=[];
+ if(cur==4){for(let i=0;i<50;i++)pts.push(i<4?[null]:[i<7?R(11,15):R(2,8)])}
+ else if(cur==5){for(let t=0;t<24;t++)pts.push(100+5*t+R(-12,12))}
+ else for(let i=0;i<60;i++){
+  if(cur==0){const x=R(40,560);pts.push([x,200-.7*(x-300)*.8+R(-45,45)])}
+  else if(cur==3){const c=i%2;pts.push([Math.min(1,Math.max(0,(c?.64:.36)+R(-.3,.3))),R(60,340),c])}
+  else{const k=i%(cur==1?2:3),C=[[180,140],[420,260],[430,100]][k];pts.push([C[0]+R(-100,100),C[1]+R(-80,80),k])}
+ }
+ draw();
+}
+function dot(x,y,c,s=5){g.fillStyle=col(c);g.beginPath();g.arc(x,y,s,0,7);g.fill()}
+function seg(x1,y1,x2,y2,c,w=3){g.strokeStyle=col(c);g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function draw(){
+ const v=+$('r').value,C=['--a','--b','--c'];let t='';
+ g.clearRect(0,0,600,400);
+ if(cur==0){
+  const y=x=>200-v*(x-300)*.8;let e=0;
+  pts.forEach(p=>{seg(p[0],p[1],p[0],y(p[0]),'--b',1);dot(p[0],p[1],'--a');e+=(p[1]-y(p[0]))**2});
+  seg(0,y(0),600,y(600),'--c');t=`Slope ${v.toFixed(2)}, MSE ${Math.round(e/pts.length)} (pixel units)`;
+ }else if(cur==1){
+  const near=[...pts].sort((a,b)=>d(a,probe)-d(b,probe)).slice(0,v),ones=near.filter(p=>p[2]).length,k=ones>v/2?1:0;
+  near.forEach(p=>seg(...probe,p[0],p[1],'--grid',2));pts.forEach(p=>dot(p[0],p[1],C[p[2]]));
+  dot(...probe,'--ink',13);dot(...probe,C[k],9);t=`k = ${v}: ${v-ones} blue votes, ${ones} pink votes`;
+ }else if(cur==2){
+  let m=[pts[0],pts[1],pts[2]].map(p=>[p[0],p[1]]),lab;
+  const assign=()=>pts.map(p=>{const s=m.map(c=>d(p,c));return s.indexOf(Math.min(...s))});
+  lab=assign();
+  for(let i=0;i<v;i++){m=m.map((c,j)=>{const s=pts.filter((_,n)=>lab[n]==j);return s.length?[0,1].map(a=>s.reduce((q,p)=>q+p[a],0)/s.length):c});lab=assign()}
+  pts.forEach((p,n)=>dot(p[0],p[1],C[lab[n]]));m.forEach((c,j)=>{dot(...c,'--ink',12);dot(...c,C[j],8)});
+  t=`After ${v} steps. Large circles are the centres.`;
+ }else if(cur==3){
+  let tp=0,fp=0,fn=0;
+  pts.forEach(([s,y,c])=>{dot(20+s*560,y,C[c]);const hit=s>=v;if(hit&&c)tp++;if(hit&&!c)fp++;if(!hit&&c)fn++});
+  seg(20+v*560,0,20+v*560,400,'--ink');
+  t=`Threshold ${v.toFixed(2)}. Precision ${tp+fp?Math.round(100*tp/(tp+fp))+'%':'undefined'}, recall ${Math.round(100*tp/(tp+fn))}%. Confusion matrix: TP ${tp}, FP ${fp}, FN ${fn}, TN ${60-tp-fp-fn}. Pink is the positive class.`;
+ }else if(cur==4){
+  const s=pts.filter(p=>p[0]!==null).map(p=>p[0]).sort((a,b)=>a-b),med=s[s.length>>1],all=pts.map(p=>p[0]??med);
+  const mean=a=>a.reduce((q,x)=>q+x,0)/a.length,mu=mean(all),sd=Math.sqrt(mean(all.map(x=>(x-mu)**2)));
+  const keep=all.filter(x=>Math.abs(x-mu)/sd<=v);
+  all.forEach((x,i)=>dot(20+x*36,40+(i*37)%320,Math.abs(x-mu)/sd>v?'--b':pts[i][0]===null?'--c':'--a'));
+  t=`Mean before ${mu.toFixed(2)} h, after ${mean(keep).toFixed(2)} h. Removed ${all.length-keep.length} of ${all.length}.`;
+ }else{
+  const z=m=>(m-8.5)/5.19;let w=0,b=0;
+  for(let e=0;e<v;e++){let gw=0,gb=0;for(let m=0;m<18;m++){const r=w*z(m)+b-pts[m];gw+=r*z(m)/9;gb+=r/9}w-=.1*gw;b-=.1*gb}
+  let mm=0,mb=0;for(let m=18;m<24;m++){mm+=Math.abs(w*z(m)+b-pts[m])/6;mb+=Math.abs(pts[17]-pts[m])/6}
+  const y=s=>390-s*1.5;
+  pts.forEach((s,m)=>dot(20+m*24,y(s),m<18?'--a':'--b'));
+  seg(20,y(w*z(0)+b),572,y(w*z(23)+b),'--c');
+  t=`Test MAE: model ${mm.toFixed(1)}, baseline (repeat month 18) ${mb.toFixed(1)}. What-if: month 30 forecast is ${Math.round(w*z(29)+b)} units.`;
+ }
+ $('out').textContent=t;
+}
+function progress(){$('bar').max=M.length;$('bar').value=done.size;$('count').textContent=`${done.size} of ${M.length} labs completed`}
+function open(i){
+ cur=i;const m=M[i],r=$('r');
+ $('title').textContent=m.n;$('idea').textContent=m.i;$('formula').textContent=m.f;$('lab').textContent=m.l;
+ [r.min,r.max,r.step,r.value]=m.r;
+ [...$('nav').children].forEach((b,j)=>{b.setAttribute('aria-current',i==j);b.textContent=(done.has(j)?'✓ ':'')+M[j].n});
+ const q=$('quiz');q.innerHTML=`<h2>Check yourself</h2><p>${m.q}</p>`;
+ const msg=document.createElement('p');msg.setAttribute('aria-live','polite');
+ m.o.forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+  if(j==m.a){done.add(cur);try{localStorage.setItem('done',JSON.stringify([...done]))}catch(e){}msg.textContent='Correct. Module completed.';progress();$('nav').children[cur].textContent='✓ '+m.n}
+  else msg.textContent='Not yet. Try the simulation again, then answer.'};q.append(b)});
+ q.append(msg);data();
+}
+M.forEach((m,i)=>{const b=document.createElement('button');b.onclick=()=>open(i);$('nav').append(b)});
+$('r').oninput=draw;$('new').onclick=data;
+cv.onclick=e=>{const b=cv.getBoundingClientRect();probe=[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*400/b.height];draw()};
+matchMedia('(prefers-color-scheme:dark)').onchange=draw;
+new MutationObserver(draw).observe(document.documentElement,{attributes:true});
+let timer;
+$('play').onclick=()=>{clearInterval(timer);const r=$('r');r.value=r.min;draw();timer=setInterval(()=>{if(+r.value>=+r.max)return clearInterval(timer);r.value=+r.value+Math.max(+r.step,(r.max-r.min)/30);if(cur<3&&cur!=0)r.value=Math.round(r.value);draw()},200)};
+$('nav').addEventListener('click',()=>clearInterval(timer));
+const T=`Introduction to ML|Learning patterns from examples.|Spam filter: emails are inputs, spam or not is the label.|model.fit(X, y)
+Mathematical foundations|Vectors, probability and optimisation.|(1,2)·(3,4) = 11|np.dot([1,2],[3,4])
+Data representation|Rows are samples, columns are features.|150 flowers with 4 measures form a 150×4 matrix.|X.shape
+Introduction to scikit-learn|A shared fit and predict interface.|Fit on training data, predict on test data.|model.predict(X_test)
+Data acquisition|Data from files, databases and APIs.|Load a CSV of marks.|pd.read_csv('marks.csv')
+Data preprocessing|Cleaning, imputation and scaling.|Median of 2, 4, 50 is 4.|SimpleImputer(strategy='median')
+Feature engineering|Turning raw values into useful inputs.|x = 3 gives features 3 and 9.|PolynomialFeatures(2)
+Training and validation|Train on one part, test on unseen data.|100 rows: 80 train, 20 test.|train_test_split(X, y, test_size=0.2)
+k-Nearest neighbours|Vote of the closest examples.|Labels A, A, B with k = 3 give A.|KNeighborsClassifier(3)
+Naive Bayes|Bayes rule with independent features.|Score = prior × product of likelihoods.|GaussianNB()
+Linear regression|A linear model for a number.|y = 2x + 1 gives 7 at x = 3.|LinearRegression()
+Logistic regression|Sigmoid turns a score into a probability.|Score 0 gives probability 0.5.|LogisticRegression()
+Support vector machines|A boundary with a wide margin.|Margin width is 2/‖w‖.|SVC(kernel='linear')
+Decision trees|Repeated tests split the data.|A 50/50 node has Gini 0.5.|DecisionTreeClassifier()
+Random forests|Many trees vote together.|Votes A, B, A give A.|RandomForestClassifier()
+Principal component analysis|Directions of largest variance.|Variances 9 and 1: first component explains 90%.|PCA(n_components=2)
+Manifold learning|Low dimensions for curved data.|Unroll an S-shaped surface into a plane.|Isomap(n_components=2)
+k-Means clustering|Group points around centres.|1, 2, 9, 10 form centres 1.5 and 9.5.|KMeans(n_clusters=2)
+Face detection pipeline|Scan an image for face regions.|Window, features, classify, merge boxes.|cv2.CascadeClassifier(path)`.split('\n').map(s=>s.split('|'));
+const LAB={6:4,8:5,9:1,11:0,12:3,18:2},S={math:[1,4,'ML and mathematics'],data:[5,8,'Data laboratory'],sup:[9,15,'Supervised learning'],unsup:[16,19,'Unsupervised and applications']};
+const no=n=>String(n).padStart(2,'0');
+$('chips').innerHTML=T.map((m,i)=>`<a href="#m${i+1}">${no(i+1)} ${m[0]}</a>`).join('');
+function bayes(){const p=+$('bp').value,s=+$('bs').value,f=+$('bf').value;$('bo').textContent=`P(D) = ${p}, sensitivity = ${s}, false-positive rate = ${f}. P(D|+) = ${(s*p/(s*p+f*(1-p))).toFixed(3)}`}
+['bp','bs','bf'].forEach(id=>$(id).oninput=bayes);bayes();
+function show(){
+ clearInterval(timer);const h=location.hash.slice(1)||'home',n=/^m\d+$/.test(h)?+h.slice(1):0,m=T[n-1];
+ const tab=m?Object.keys(S).find(k=>n>=S[k][0]&&n<=S[k][1]):(S[h]||h=='about')?h:'home';
+ $('home').hidden=tab!='home'||!!m;$('about').hidden=tab!='about';$('math').hidden=h!='math';$('list').hidden=!!m||!S[tab];$('doss').hidden=!m;$('labs').hidden=!(m&&n in LAB);
+ if(S[tab]){const[a,z,title]=S[tab];$('list').innerHTML=`<h1>${title}</h1>`+T.slice(a-1,z).map((x,i)=>`<a class="card" href="#m${a+i}"><b>${no(a+i)}</b><strong>${x[0]}</strong>${x[1]}<div><span>worked example</span><span>Python</span>${(a+i) in LAB?'<span>lab</span><span>quiz</span>':''}</div></a>`).join('')}
+ if(m){$('doss').innerHTML=`<h1>${no(n)} ${m[0]}</h1><section><p>${m[1]}</p><h2>Worked example</h2><p>${m[2]}</p><h2>Python</h2><pre>${m[3]}</pre></section>`;if(n in LAB)open(LAB[n])}
+ document.querySelectorAll('header a').forEach(a=>a.hash=='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',show);
+progress();open(0);show();
+</script></body></html>
