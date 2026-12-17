@@ -1,69 +1,66 @@
-# ML-Lab
-Machine Learning Lab (ML Lab)
+# ML Field Lab
 
-Overview
+An interactive machine learning lab for **MATH 461: Fundamentals of Machine Learning** (BS Mathematics, Semester VII).
 
-This repository contains practical implementations, experiments, and learning activities related to Machine Learning. It is designed to develop an understanding of machine learning concepts, algorithms, data analysis, and predictive modeling through hands-on practice.
+**Created by:** AzraShahbaz
+**Roll No:** Bs M 23 2263
 
-Objectives
+## Introduction and purpose
 
-- Understand fundamental concepts of Machine Learning.
-- Implement different ML algorithms.
-- Explore datasets and perform data preprocessing.
-- Train and evaluate machine learning models.
-- Develop practical problem-solving skills using Python.
+ML Field Lab connects machine learning theory with practice. Learners study the mathematics, change settings, check results with metrics and take quizzes.
 
-Technologies Used
+## Features
 
-- Python
-- Jupyter Notebook
-- Google Colab
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
+- 19 course modules, each with a short introduction, worked example and Python line
+- 6 interactive labs with quizzes
+- Bayes’ theorem calculator
+- Module search and live coverage dashboard
+- Data lab: HTML table scraping, CSV profiler and data cleaning
+- About page with privacy notes
+- Animation, what-if forecast and progress tracking
+- Dark, mobile-friendly design
 
-Lab Activities
+## Interactive labs
 
-This repository may include:
+| Module | Lab | What you can explore |
+|---|---|---|
+| 06 | Data preprocessing | Median imputation and z-score outlier removal |
+| 08 | Sales forecast | Gradient descent, test MAE, baseline comparison |
+| 09 | k-Nearest neighbours | Effect of k, held-out accuracy, comparison with nearest centroid |
+| 11 | Linear regression | Slope and mean squared error |
+| 12 | Decision threshold | Confusion matrix, precision and recall |
+| 18 | k-Means clustering | Step-by-step centre updates |
 
-- Data preprocessing and visualization
-- Supervised Learning
-- Unsupervised Learning
-- Classification algorithms
-- Regression algorithms
-- Decision Trees
-- Random Forest
-- Model training and evaluation
+## About page
 
-Installation
+The About page was rewritten in a professional, user-friendly style. It now covers:
 
-Clone the repository:
+- **Who it is for:** MATH 461 students and beginners, with no installation or account
+- **What you get:** 19 modules, 6 labs with quizzes, and data profiling and cleaning tools
+- **Data and privacy:** chosen CSV files are read in the browser and not uploaded by the lab; quiz progress is saved on the device when allowed
+- **Good to know:** practice data is synthetic and should not guide real decisions; the sales forecast trains on months 1–18 and tests on months 19–24
+- **Meet the creator:** AzraShahbaz, Roll No: Bs M 23 2263, built with help from an AI tool
 
-git clone YOUR_REPOSITORY_URL
+## How to run
 
-Install the required libraries:
+1. Save the page as `index.html`.
+2. Open it in any modern browser.
 
-pip install numpy pandas matplotlib scikit-learn jupyter
+No installation or server is needed. Fonts load from Google Fonts, with system fonts as fallback.
 
-How to Use
+## Technology
 
-1. Download or clone this repository.
-2. Open the project in Jupyter Notebook or Google Colab.
-3. Select the required lab experiment.
-4. Run the code cells.
-5. Analyze the results and outputs.
+HTML, CSS, JavaScript and Canvas. No machine learning libraries are used in the labs. The Python lines are reference snippets and do not run in the page.
 
-Learning Outcomes
+## Limitations
 
-By completing these laboratory exercises, students will gain practical experience in machine learning techniques, Python programming, data analysis, and predictive modeling.
+- All lab data is synthetic.
+- Only the kNN and sales forecast labs use held-out test data.
+- Progress is saved only in the current browser.
+- There are no 3-D views.
+- The CSV profiler supports simple files only (no commas inside values).
 
-Author
+## Acknowledgement
 
-Azra Shahbaz
+The layout follows the pattern of an existing ML Interactive Lab for the same course. This project was built with help from an AI tool.
 
-BS Mathematics
-
-License
-
-This repository is intended for educational and learning purposes.
